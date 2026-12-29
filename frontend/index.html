@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NA PALLA Barbers | Barbearia em Salvador/BA desde 2015</title>
+<meta name="description" content="Corte, navalhado, reflexo e barba na Tv. Onze de Agosto, 50, Federação, Salvador/BA. Agende seu horário online.">
+<meta name="theme-color" content="#0d0d0d">
+<!-- ANTES DO DEPLOY: troque https://seu-dominio.com.br/ pelo domínio real em
+     canonical, og:url, og:image e no JSON-LD abaixo ("image" e "url"). -->
+<link rel="canonical" href="https://seu-dominio.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="NA PALLA Barbers">
+<meta property="og:description" content="Barbearia em Salvador desde 2015. Agende online.">
+<meta property="og:url" content="https://seu-dominio.com.br/">
+<meta property="og:image" content="https://seu-dominio.com.br/assets/logo.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"NA PALLA Barbers","foundingDate":"2015",
+"image":"https://seu-dominio.com.br/assets/logo.jpg","url":"https://seu-dominio.com.br/","telephone":"+5571992890217",
+"address":{"@type":"PostalAddress","streetAddress":"Tv. Onze de Agosto, 50 - Federação","addressLocality":"Salvador","addressRegion":"BA","addressCountry":"BR"},
+"openingHours":"Tu-Sa 09:00-19:00"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#inicio">Pular para o conteúdo</a>
+<a class="urgencia" href="/agendar" id="urgencia">Consultando os horários de hoje…</a>
+<header>
+  <a href="#inicio" class="marca"><img src="assets/logo.jpg" alt="" width="44" height="44">NA PALLA</a>
+  <button id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav">
+    <a href="#servicos">Serviços</a><a href="#sobre">Sobre</a>
+    <a href="#equipe">Equipe</a><a href="#galeria">Galeria</a>
+    <a href="/agendar" class="btn">Agendar Horário</a>
+  </nav>
+</header>
+<main>
+<section id="inicio" class="hero" tabindex="-1">
+  <div>
+    <p class="selo">Since 2015</p>
+    <h1>Seu corte na régua, sua barba no respeito</h1>
+    <p>Barbearia na Tv. Onze de Agosto, 50, Federação, em Salvador. Escolha o barbeiro e marque em menos de um minuto.</p>
+    <div class="acoes"><a class="btn" href="/agendar">Agendar agora</a><a class="btn vazado" href="#servicos">Ver serviços</a></div>
+  </div>
+  <img src="assets/logo.jpg" alt="Logo NA PALLA Barbers: gorila com topete e navalha" width="460" height="460">
+</section>
+
+<section id="servicos"><h2>Serviços e preços</h2><ul id="lista-servicos" class="precos"></ul></section>
+
+<section id="sobre" class="alt"><h2>Desde 2015 cuidando do seu estilo</h2>
+  <p class="intro">Atendimento com hora marcada, para você sentar na cadeira sem pressa.</p>
+  <div id="produtos-bloco"><h3>Vendemos aqui</h3>
+    <div id="lista-produtos" class="grade tres"></div>
+    <p class="intro">Bebidas alcoólicas somente para maiores de 18 anos.</p></div>
+</section>
+
+<section id="equipe"><h2>Nossa equipe</h2><div id="lista-equipe" class="grade tres"></div></section>
+
+<section id="galeria"><h2>Galeria de cortes</h2><div id="lista-galeria" class="grade tres"></div>
+  <h2 id="titulo-depoimentos" hidden>O que dizem os clientes</h2><div id="lista-depoimentos" class="grade tres" hidden></div></section>
+
+</main>
+<footer>
+  <div><h3>NA PALLA Barbers</h3><address>Tv. Onze de Agosto, 50 - Federação, Salvador/BA</address>
+    <p>Terça a sábado, das 09:00 às 19:00</p>
+    <p><a href="https://wa.me/5571992890217" target="_blank" rel="noopener">WhatsApp</a> | <a href="https://www.instagram.com/napalla_barber_/" target="_blank" rel="noopener">Instagram</a></p></div>
+  <div class="mapa"><iframe title="Mapa da NA PALLA Barbers" loading="lazy" src="https://maps.google.com/maps?q=Tv.+Onze+de+Agosto%2C+50+-+Federa%C3%A7%C3%A3o%2C+Salvador+-+BA&z=17&hl=pt-BR&output=embed"></iframe>
+    <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tv.+Onze+de+Agosto%2C+50+-+Federa%C3%A7%C3%A3o%2C+Salvador+-+BA">Tv. Onze de Agosto, 50 - Federação, Salvador/BA<br>Abrir no Google Maps</a></div>
+</footer>
+<a class="zap" href="https://wa.me/5571992890217" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">WhatsApp</a>
+<a class="fixo btn" href="/agendar">Agendar</a>
+<script src="/socket.io/socket.io.js"></script>
+<script src="utils.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

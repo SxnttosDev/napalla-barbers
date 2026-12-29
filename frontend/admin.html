@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel | NA PALLA Barbers</title>
+<link rel="icon" href="assets/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+<p id="aviso" role="status"></p>
+<form id="login" hidden>
+  <img src="assets/logo.jpg" alt="NA PALLA Barbers" width="160" height="160">
+  <h1>Painel da barbearia</h1>
+  <label>Usuário<input name="usuario" autocomplete="username" required></label>
+  <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+  <button class="btn">Entrar</button>
+</form>
+<div id="painel" hidden>
+  <header><strong class="marca">NA PALLA | Painel</strong>
+    <div class="acoes"><a class="btn" href="/tv" target="_blank" rel="noopener">Abrir Modo TV</a><button class="btn vazado" id="sair">Sair</button></div></header>
+  <nav class="abas"><button type="button" class="btn" data-aba="geral">Agenda e site</button><button type="button" class="btn vazado" data-aba="clientes">Clientes</button></nav>
+  <section id="aba-clientes" hidden><h2>Clientes</h2><p id="total"></p>
+    <label class="curto">Buscar<input id="busca" type="search" placeholder="Nome ou telefone"></label>
+    <div class="rolagem"><table><thead><tr><th>Nome<th>Telefone<th>Conta criada<th>Agendamentos<th>Último horário marcado</thead><tbody id="clientes"></tbody></table></div></section>
+  <section class="aba-geral"><h2>Agendamentos</h2>
+    <label class="curto">Data<input type="date" id="data"></label>
+    <div class="rolagem"><table><thead><tr><th>Hora<th>Cliente<th>Barbeiro<th>Serviços<th>Total<th>Status<th>Ações</thead><tbody id="agenda"></tbody></table></div></section>
+  <section class="alt aba-geral"><h2>Barbeiros</h2><div id="barbeiros"></div>
+    <h2>Galeria de cortes</h2><div id="galeria" class="miniaturas"></div>
+    <form class="linha" data-post="/admin/galeria"><input name="nome" aria-label="Nome do novo corte" placeholder="Novo corte" minlength="2" maxlength="60" required><button class="btn vazado">Adicionar corte</button></form>
+    <h2>Produtos à venda</h2><div id="produtos"></div>
+    <form class="linha" data-post="/admin/produtos"><input name="nome" aria-label="Nome do novo produto" placeholder="Novo produto" minlength="2" maxlength="60" required><span id="novo-categoria"></span><button class="btn vazado">Adicionar produto</button></form>
+    <h2>Serviços e preços</h2><div id="servicos"></div>
+    <form class="linha" id="novo"><input name="nome" placeholder="Novo serviço" aria-label="Nome do novo serviço" required><input name="preco" type="number" min="0" step="0.01" placeholder="R$" aria-label="Preço" required><input name="duracao" type="number" min="5" step="5" placeholder="min" aria-label="Duração em minutos" required><button class="btn vazado">Adicionar serviço</button></form>
+    <h2>Chave Pix</h2>
+    <form class="linha" id="pix"><input name="chave" aria-label="Chave Pix (celular)" placeholder="(71) 90000-0000" required><button class="btn">Salvar chave</button></form></section>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="utils.js"></script>
+<script src="painel.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

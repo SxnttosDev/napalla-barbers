@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar horário | NA PALLA Barbers</title>
+<link rel="icon" href="assets/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><a href="/" class="marca"><img src="assets/logo.jpg" alt="" width="44" height="44">NA PALLA</a>
+  <button type="button" class="btn vazado" id="sair" hidden>Sair da conta</button></header>
+<main><section>
+  <p id="erro-sair" class="erro" role="alert"></p>
+  <p id="carregando">Carregando…</p>
+  <div id="acesso" hidden>
+    <h2>Entre para agendar</h2>
+    <form id="entrar">
+      <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" required></label>
+      <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+      <button class="btn">Entrar</button>
+      <button type="button" class="btn vazado" data-trocar>Criar conta</button>
+    </form>
+    <form id="cadastro" hidden>
+      <label>Seu nome<input name="nome" autocomplete="name" minlength="2" maxlength="60" required></label>
+      <label>Telefone com DDD<input name="telefone" type="tel" autocomplete="tel" required></label>
+      <label>Crie uma senha (mínimo 8 caracteres)<input name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <p>Usamos seu nome e telefone apenas para os agendamentos.</p>
+      <button class="btn">Criar conta</button>
+      <button type="button" class="btn vazado" data-trocar>Já tenho conta</button>
+    </form>
+    <p id="erro-acesso" class="erro" role="alert"></p>
+  </div>
+  <div id="area" hidden>
+    <h2 id="ola">Agende seu horário</h2>
+    <form id="form">
+      <fieldset><legend>Serviços</legend><div id="op-servicos" class="chips"></div></fieldset>
+      <fieldset><legend>Barbeiro</legend><div id="op-barbeiros" class="chips"></div></fieldset>
+      <label>Data<input type="date" id="data" required></label>
+      <fieldset><legend>Horário</legend><div id="horarios" class="horas" aria-live="polite"></div></fieldset>
+      <p id="resumo"></p><p id="erro" class="erro" role="alert"></p>
+      <button class="btn" id="confirmar">Confirmar agendamento</button>
+    </form>
+<div id="pagamento" hidden tabindex="-1">
+    <h3>Horário reservado. Como quer pagar?</h3>
+    <dl id="pedido"></dl>
+    <div class="chips">
+      <label><input type="radio" name="pag" value="Pix" checked><span>Pix</span></label>
+      <label><input type="radio" name="pag" value="Cartão"><span>Cartão</span></label>
+    </div>
+    <div data-pag="Pix">
+      <div class="qr" role="img" aria-label="QR Code ilustrativo">QR Code ilustrativo<br>use a chave abaixo</div>
+      <p>Chave Pix (<span id="pix-tipo">celular</span>): <strong id="chave">Carregando…</strong></p>
+      <button type="button" class="btn vazado" id="copiar">Copiar chave</button>
+    </div>
+    <div data-pag="Cartão" hidden>
+      <p>Demonstração: nenhum dado é digitado, enviado ou cobrado.</p>
+      <label>Número do cartão<input readonly value="•••• •••• •••• ••••"></label>
+      <label>Nome impresso<input readonly value="NOME DO TITULAR"></label>
+      <label>Validade<input readonly value="MM/AA"></label>
+    </div>
+    <a class="btn" id="enviar" target="_blank" rel="noopener">Confirmar e Enviar no WhatsApp</a>
+    <button type="button" class="btn vazado" id="novo">Fazer outro agendamento</button>
+  </div>
+
+  </div>
+</section></main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="utils.js"></script>
+<script src="agendar.js"></script>
+</body>
+</html>
